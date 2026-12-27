@@ -1,12 +1,10 @@
 from datetime import datetime
 import threading
 import time
-from unittest import result
 
-from agent.agent import services
-
-_nodes ={}
+_nodes = {}
 _lock = threading.Lock()
+
 
 def save_report(data, remote_ip):
     name = str(data.get("name", "unknown"))
@@ -24,17 +22,18 @@ def save_report(data, remote_ip):
             "last_seen": datetime.now().strftime("%H:%M:%S"),
         }
 
-    def get_status(timeout_seconds):
-        now = time.time()
-        result = {}
 
-        with _lock:
-            for name, info in _nodes.items():
-                age = round(now - info["ts"], 1)
-                result[name] = {
-                    **info,
-                    "age": age,
-                    "online": age <= timeout_seconds,
-                }
+def get_status(timeout_seconds):
+    now = time.time()
+    result = {}
 
-        return result
+    with _lock:
+        for name, info in _nodes.items():
+            age = round(now - info["ts"], 1)
+            result[name] = {
+                **info,
+                "age": age,
+                "online": age <= timeout_seconds,
+            }
+
+    return result
