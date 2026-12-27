@@ -1,3 +1,12 @@
+from pathlib import Path
+
 HOST = "0.0.0.0"
 PORT = 5000
 TIMEOUT_SECONDS = 10
+
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "monitor.db"
+HISTORY_RETENTION_HOURS = 24
+MAX_EVENTS = 100
+SPARKLINE_POINTS = 30
+ALERT_THRESHOLD = 85.0

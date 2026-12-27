@@ -43,6 +43,50 @@
       </div>
     </section>
 
+    <section class="panel chart-panel" id="chartPanel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Performance History</h2>
+          <span class="panel-sub" id="chartSubtitle">Cluster Avg · Last 15m</span>
+        </div>
+        <div class="chart-right-controls">
+          <div class="seg-group" id="rangeSelector" role="group" aria-label="Time window">
+            <button type="button" class="seg-btn" data-minutes="5">5m</button>
+            <button type="button" class="seg-btn active" data-minutes="15">15m</button>
+            <button type="button" class="seg-btn" data-minutes="60">1h</button>
+            <button type="button" class="seg-btn" data-minutes="360">6h</button>
+            <button type="button" class="seg-btn" data-minutes="1440">24h</button>
+          </div>
+          <button type="button" class="chip-btn active" id="autoScaleBtn" title="Toggle auto Y-axis scaling">
+            Auto Scale
+          </button>
+        </div>
+      </div>
+
+      <div class="chart-subcontrols">
+        <div class="node-pills" id="nodePills"></div>
+        <div class="series-toggles" id="seriesToggles">
+          <button type="button" class="series-chip active" data-series="cpu">
+            <span class="swatch swatch-cpu"></span>CPU
+          </button>
+          <button type="button" class="series-chip active" data-series="ram">
+            <span class="swatch swatch-ram"></span>RAM
+          </button>
+          <button type="button" class="series-chip active" data-series="disk">
+            <span class="swatch swatch-disk"></span>Disk
+          </button>
+        </div>
+      </div>
+
+      <div class="chart-wrap" id="chartWrap">
+        <canvas id="historyChart"></canvas>
+        <div class="chart-tooltip hidden" id="chartTooltip"></div>
+        <div class="chart-empty hidden" id="chartEmpty">Collecting samples...</div>
+      </div>
+
+      <div class="chart-stats" id="chartStats"></div>
+    </section>
+
     <section class="toolbar">
       <input
         type="search"
@@ -59,6 +103,19 @@
 
     <section id="grid" class="grid">
       <div class="empty-state">Waiting for node reports...</div>
+    </section>
+
+    <section class="panel events-panel">
+      <div class="panel-header">
+        <div class="events-title-wrap">
+          <h2 class="panel-title">Recent Events</h2>
+          <span class="count-badge" id="eventCount">0</span>
+        </div>
+        <span class="panel-sub">Connects, outages, service diffs &amp; high-usage alerts</span>
+      </div>
+      <div id="eventsList" class="events-list">
+        <div class="events-empty">No events recorded yet.</div>
+      </div>
     </section>
   </main>
 
