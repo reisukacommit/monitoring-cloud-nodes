@@ -1,17 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Cloud Node Monitor</title>
-	<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Health Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='2.5'%3E%3Cpolyline points='22 12 18 12 15 21 9 3 6 12 2 12'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <main class="container">
-        <h2>Cloud Health Monitor</h2>
-        <div id="grid" class="grid">Waiting for agents...</div>
-    </main>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <h1>Cloud Health Monitor</h1>
+        <p class="subtitle">Proxmox LXC Cluster Telemetry</p>
+      </div>
+      <div class="live-indicator" id="liveIndicator">
+        <span class="pulse-dot"></span>
+        <span id="liveText">Connecting...</span>
+      </div>
+    </header>
 
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <section class="summary-bar" aria-label="Cluster summary">
+      <div class="stat-card">
+        <span class="stat-label">Total Nodes</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Online</span>
+        <strong class="stat-value text-green" id="statOnline">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Offline</span>
+        <strong class="stat-value text-red" id="statOffline">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Avg CPU</span>
+        <strong class="stat-value" id="statAvgCpu">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Avg RAM</span>
+        <strong class="stat-value" id="statAvgRam">—</strong>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Filter nodes, IPs, or services..."
+        autocomplete="off"
+      >
+      <label class="toggle-label">
+        <input type="checkbox" id="hideNoiseToggle">
+        <span>Hide system ttys (getty / user@)</span>
+      </label>
+    </section>
+
+    <section id="grid" class="grid">
+      <div class="empty-state">Waiting for node reports...</div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>
