@@ -14,7 +14,7 @@ def report():
     if not isinstance(data, dict):
         return {"error": "invalid json"}, 400
 
-    store.save_report(data, request.remoter_addr)
+    store.save_report(data, request.remote_addr)
     return {"ok": True}
 
 @bp.route("/api/status")
