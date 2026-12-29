@@ -101,8 +101,5 @@ If you run into errors while tinkering, read the **last line** of the Python tra
 * Branch on `platform.system()` and use `psutil.win_service_iter()` to report Windows services too.
 * Swap Flask's built-in dev server for **Gunicorn** (or rewrite the agent in Go/Rust to compare RAM usage).
 
-## Using This in a Class or Workshop?
-
-Teachers and mentors are welcome to use this project! A good pace is 6 short sessions: **Lab Setup → Agent → Minimal Server → Modular Refactor → UI/SQLite/Charts → `systemd`**. Tagging working Git checkpoints (`lab-01-agent` through `lab-06-systemd`) makes it easy for anyone who gets stuck to jump back in.
 
 *Built for fun & learning by Rei (Reihan Maulana).*
